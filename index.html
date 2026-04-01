@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Vault Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-vault"></i>
+                <h1>Savings Vault</h1>
+            </div>
+            <button id="connectWalletBtn" class="btn-primary glow-effect">
+                <i class="fa-solid fa-wallet"></i> Connect Wallet
+            </button>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Savings & Milestones -->
+            <section class="left-panel">
+                <!-- Total Savings Card -->
+                <div class="card savings-card glass">
+                    <h2>Total Savings</h2>
+                    <div class="balance-container">
+                        <span class="currency">ALGO</span>
+                        <span class="balance" id="totalBalance">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Milestone Tracker -->
+                <div class="card milestone-tracker glass">
+                    <div class="milestone-header">
+                        <h3>Savings Progress</h3>
+                        <span id="milestoneText">0 / 1000 ALGO</span>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+
+                    <div class="badges-container">
+                        <div class="badge" id="badgeBronze" data-milestone="100">
+                            <i class="fa-solid fa-medal"></i> 100 ALGO
+                        </div>
+                        <div class="badge" id="badgeSilver" data-milestone="500">
+                            <i class="fa-solid fa-medal"></i> 500 ALGO
+                        </div>
+                        <div class="badge" id="badgeGold" data-milestone="1000">
+                            <i class="fa-solid fa-trophy"></i> 1000 ALGO
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Actions & History -->
+            <section class="right-panel">
+                <!-- Deposit Form -->
+                <div class="card deposit-card glass">
+                    <h3>Deposit to Vault</h3>
+                    <form id="depositForm">
+                        <div class="input-group">
+                            <input type="number" id="depositAmount" placeholder="Enter amount..." min="0.01" step="0.01" required>
+                            <span class="input-suffix">ALGO</span>
+                        </div>
+                        <button type="submit" class="btn-primary w-100 glow-effect">
+                            <i class="fa-solid fa-arrow-up-right-dots"></i> Deposit Now
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="card history-card glass">
+                    <h3>Transaction History</h3>
+                    <div class="transaction-list" id="transactionList">
+                        <!-- Transactions will be injected here by JS -->
+                        <div class="empty-state">
+                            <i class="fa-solid fa-receipt"></i>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
